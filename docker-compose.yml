@@ -1,0 +1,31 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_ENV=local
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+
+  # --- Exercise (see README): wire the app up to this database.
+  # Uncomment, then add a DB-backed task store in app/main.py using an
+  # env var (e.g. DATABASE_URL) read from this service. Good practice
+  # for env-based config + multi-service orchestration.
+  #
+  # db:
+  #   image: postgres:16-alpine
+  #   environment:
+  #     - POSTGRES_USER=app
+  #     - POSTGRES_PASSWORD=app
+  #     - POSTGRES_DB=tasks
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - db_data:/var/lib/postgresql/data
+  #
+  # volumes:
+  #   db_data:
